@@ -927,7 +927,7 @@ final class Workspace: ObservableObject {
         let rawSeeds = EvidenceSearch.seeds(for: query, selected: anchor, sources: allowed)
         try Task.checkCancellation()
         var seen = Set<String>()
-        let matches = [anchor].compactMap { $0 } + wiki.flatMap(\.sourceNoteIDs).prefix(4) + rawSeeds
+        let matches = [anchor].compactMap { $0 } + Array(wiki.flatMap(\.sourceNoteIDs).prefix(4)) + rawSeeds
         let replacements = currentReplacements(for: Set(matches), changes: changes)
         let seeds = (replacements + matches).filter { !blocked.contains($0) && seen.insert($0).inserted }
         return .ready(sources: allowed, blocked: blocked, selectedID: anchor, wiki: wiki, seeds: seeds)
