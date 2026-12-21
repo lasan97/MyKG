@@ -1,0 +1,21 @@
+name: macOS
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run regression checks
+        run: ./Scripts/check.sh
+      - name: Build and verify the app
+        run: |
+          ./Scripts/build-app.sh
+          cmp LICENSE build/MyKG.app/Contents/Resources/MyKG-LICENSE.txt
+          for notice in Vendor/*-LICENSE.txt; do
+            cmp "$notice" "build/MyKG.app/Contents/Resources/$(basename "$notice")"
+          done

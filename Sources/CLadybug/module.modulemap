@@ -1,0 +1,5 @@
+module CLadybug [system] {
+    header "../../Vendor/ladybug/include/lbug.h"
+    link "lbug"
+    export *
+}
